@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veriscan — Image Forgery Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">◈</span> Veriscan</div>
+  <div class="tag">ELA + CNN forensic image analysis</div>
+</header>
+
+<main class="stage">
+  <section class="intro">
+    <h1>Is this image genuine, <span>or forged?</span></h1>
+    <p>Upload a photo or scanned document. Veriscan re-compresses it, measures where
+       the compression error doesn't match the rest of the image, and asks a trained
+       CNN to judge the result — the same forensic method examiners use, automated.</p>
+  </section>
+
+  <section class="panel">
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.bmp,.webp" hidden>
+      <div id="dropPrompt">
+        <div class="scan-icon">⌁</div>
+        <p><strong>Drop an image</strong> or click to browse</p>
+        <span class="hint">PNG, JPG, BMP, WEBP — up to 10MB</span>
+      </div>
+      <div id="previewWrap" class="preview-wrap hidden">
+        <img id="previewImg" alt="Uploaded image preview">
+        <div class="scanline" id="scanline"></div>
+      </div>
+    </div>
+
+    <button id="analyzeBtn" class="analyze-btn" disabled>Analyze image</button>
+
+    <div id="result" class="result hidden">
+      <div class="result-header">
+        <span id="verdict" class="verdict"></span>
+        <span id="confidence" class="confidence"></span>
+      </div>
+      <div class="meter"><div id="meterFill" class="meter-fill"></div></div>
+      <p class="meta">Processed in <span id="procTime">–</span> · raw score
+         <span id="rawScore">–</span></p>
+      <div class="heatmap-block">
+        <p class="heatmap-label">Grad-CAM attention — where the model looked</p>
+        <img id="heatmapImg" alt="Model attention heatmap">
+      </div>
+    </div>
+
+    <p id="errorBox" class="error-box hidden"></p>
+  </section>
+</main>
+
+<footer class="footfoot">Veriscan runs a real trained model — no simulated results.</footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
